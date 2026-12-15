@@ -1,0 +1,52 @@
+# Rutina semanal de mantenimiento del arnés (lunes, 9:17 UTC) o a mano.
+#   sin-agente: comprobador del mapa y pruebas. Gratis y determinista.
+#   con-agente: solo si el primero pasa. Codex sigue docs/mantenimiento.md en solo lectura
+#               y deja el informe como artefacto. No abre ramas ni pull requests.
+# Necesita el secreto OPENAI_API_KEY en Settings > Secrets and variables > Actions.
+name: Rutina semanal
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 9 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  sin-agente:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Comprobar el mapa
+        run: node scripts/comprobar-mapa.mjs
+      - name: Pruebas
+        run: npm test
+
+  con-agente:
+    needs: sin-agente
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: openai/codex-action@v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          sandbox: read-only
+          prompt: "Sigue las comprobaciones con agente de docs/mantenimiento.md e informa como indica ese fichero. No modifiques archivos. Usa rutas relativas."
+          output-file: informe-mantenimiento.txt
+      - name: Mostrar el informe
+        run: cat informe-mantenimiento.txt
+      - name: Guardar el informe
+        uses: actions/upload-artifact@v7
+        with:
+          name: informe-mantenimiento
+          path: informe-mantenimiento.txt
+          retention-days: 30

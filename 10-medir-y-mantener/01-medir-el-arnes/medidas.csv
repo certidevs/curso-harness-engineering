@@ -1,0 +1,2 @@
+fecha,tarea,arnes,modelo,intentos,segundos,tokens_entrada,tokens_salida,coste_estimado_usd,acierto,tiempo_revision_min,notas
+2026-12-15,Resumir los scripts de package.json,Claude Code,no anotado,1,4.09,4,274,0.009513,sí,2,Ejemplo de la lección. Tokens de entrada sin contar la caché.

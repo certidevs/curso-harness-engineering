@@ -98,8 +98,6 @@ git pull
 
 ## Lecciones
 
-Las lecciones marcadas "en preparación" se publican en los próximos días: tráelas con `git pull`.
-
 **[1. Del modelo al agente](01-del-modelo-al-agente/)**
 
 - [1.1 Una tarea de principio a fin con su arnés](01-del-modelo-al-agente/01-una-tarea-de-principio-a-fin/): tareas con el comando buscar que un agente añadió con sus pruebas, como en la sesión de la lección.
@@ -166,17 +164,17 @@ Las lecciones marcadas "en preparación" se publican en los próximos días: tr�
 - [9.3 Tareas programadas de mantenimiento](09-integracion-continua/03-tareas-programadas/): workflow semanal que compara el mapa con el repositorio y deja el informe como artefacto.
 - [9.4 Un agente en la integración continua](09-integracion-continua/04-un-agente-en-la-integracion-continua/): integración continua completa con lint, pruebas y revisión del agente sobre el diff.
 
-**10. Medir y mantener** (en preparación)
+**[10. Medir y mantener](10-medir-y-mantener/)**
 
-- 10.1 Medir el arnés: coste, tiempos y aciertos: en preparación.
-- 10.2 Limpieza continua: lo que se degrada: en preparación.
-- 10.3 Una rutina de mantenimiento del arnés: en preparación.
+- [10.1 Medir el arnés: coste, tiempos y aciertos](10-medir-y-mantener/01-medir-el-arnes/): script que mide una petición y añade una fila a la hoja de medidas.
+- [10.2 Limpieza continua: lo que se degrada](10-medir-y-mantener/02-limpieza-continua/): comprobador del mapa que detecta rutas y scripts que ya no existen, sin necesidad de agente.
+- [10.3 Una rutina de mantenimiento del arnés](10-medir-y-mantener/03-rutina-de-mantenimiento/): la rutina semanal montada (comprobador, revisión del agente y registro) y su workflow.
 
-**Proyecto final: monta el arnés de un repositorio y entrégale una funcionalidad** (en preparación)
+**[Proyecto final: monta el arnés de un repositorio y entrégale una funcionalidad](11-proyecto-final/)**
 
 ## Comprobado antes de publicar
 
-Cada `proyecto/` pasa `npm test` (y `npm run check` cuando tiene guardarraíles), salvo el de la lección 4.3, que está en rojo a propósito porque es el punto de partida de un ciclo rojo-verde. Las configuraciones de los arneses siguen el formato de sus versiones actuales y se han validado con sus propias herramientas cuando lo permiten. Los scripts no guardan credenciales: cada arnés usa la sesión o la clave que tengas configurada.
+Cada `proyecto/` pasa `npm test` (y `npm run check` cuando tiene guardarraíles), salvo el de la lección 4.3, que está en rojo a propósito porque es el punto de partida de un ciclo rojo-verde. Las configuraciones de los arneses siguen el formato de sus versiones actuales y se han validado con sus propias herramientas cuando lo permiten (por ejemplo, `codex execpolicy check` para las reglas de Codex y `opencode debug config` para OpenCode), y los workflows de GitHub Actions pasan `actionlint`. Los scripts no guardan credenciales: cada arnés usa la sesión o la clave que tengas configurada.
 
 ## Dudas
 
