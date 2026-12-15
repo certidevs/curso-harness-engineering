@@ -1,0 +1,58 @@
+# Integración continua de tareas.
+#   comprobar: lint, formato y pruebas (npm run check) en una máquina limpia.
+#   revisar: solo si comprobar pasa. Codex revisa el diff con docs/revision.md en solo lectura
+#            y deja el informe como artefacto. No comenta ni aprueba: eso lo hace una persona.
+# Necesita el secreto OPENAI_API_KEY en Settings > Secrets and variables > Actions.
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm run check
+
+  revisar:
+    needs: comprobar
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Preparar el diff
+        env:
+          BASE: ${{ github.base_ref || 'main' }}
+        run: |
+          mkdir -p .revision
+          git diff "origin/$BASE...HEAD" > .revision/cambio.diff
+          wc -l .revision/cambio.diff
+      - uses: openai/codex-action@v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          sandbox: read-only
+          prompt: "Lee .revision/cambio.diff y docs/revision.md. Señala hallazgos con fichero y motivo, o indica que no encuentras ninguno. No edites archivos. Usa rutas relativas y no incluyas enlaces."
+          output-file: informe.txt
+      - name: Mostrar el informe
+        run: cat informe.txt
+      - name: Guardar el informe
+        uses: actions/upload-artifact@v7
+        with:
+          name: informe-revision
+          path: informe.txt
+          retention-days: 14

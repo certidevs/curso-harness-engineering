@@ -1,0 +1,35 @@
+# Informe semanal: ¿las rutas que cita AGENTS.md existen en el repositorio?
+# Corre los lunes a las 9:17 UTC y también a mano (Run workflow). Solo lee: no abre ramas ni pull requests.
+# Necesita el secreto OPENAI_API_KEY en Settings > Secrets and variables > Actions.
+name: Revisar mapa
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 9 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: openai/codex-action@v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          sandbox: read-only
+          prompt: "Compara las rutas de AGENTS.md con el repositorio y enumera solo discrepancias verificables. Si no hay ninguna, dilo."
+          output-file: informe.txt
+      - name: Mostrar el informe
+        run: cat informe.txt
+      - name: Guardar el informe
+        uses: actions/upload-artifact@v7
+        with:
+          name: informe-mapa
+          path: informe.txt
+          retention-days: 30

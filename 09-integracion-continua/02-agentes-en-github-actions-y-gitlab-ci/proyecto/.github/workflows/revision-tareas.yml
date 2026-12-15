@@ -1,0 +1,31 @@
+# Informe de revisión bajo demanda (Actions > Revisión de tareas > Run workflow).
+# Codex trabaja con el sandbox de solo lectura y el token de GitHub no queda en el repositorio.
+# Necesita el secreto OPENAI_API_KEY en Settings > Secrets and variables > Actions.
+name: Revisión de tareas
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: openai/codex-action@v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          sandbox: read-only
+          prompt: "Revisa package.json y señala riesgos verificables sin modificar archivos."
+          output-file: revision.txt
+      - name: Mostrar el informe
+        run: cat revision.txt
+      - name: Guardar el informe
+        uses: actions/upload-artifact@v7
+        with:
+          name: revision
+          path: revision.txt
+          retention-days: 7

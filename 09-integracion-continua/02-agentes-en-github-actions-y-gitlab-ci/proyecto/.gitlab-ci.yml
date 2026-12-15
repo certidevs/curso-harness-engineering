@@ -1,0 +1,18 @@
+# El mismo informe en GitLab CI, con Pi limitado a herramientas de lectura.
+# Lánzalo a mano desde Build > Pipelines > Run pipeline.
+# Necesita una variable de CI/CD enmascarada y protegida con la clave de tu proveedor,
+# por ejemplo ANTHROPIC_API_KEY u OPENAI_API_KEY, y el modelo en la variable PI_MODELO.
+# --tools limita las herramientas de Pi, no aísla el proceso: usa un runner de confianza.
+revision:
+  image: node:24
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web"
+  before_script:
+    - npm install -g --ignore-scripts @earendil-works/pi-coding-agent
+  script:
+    - pi -p --no-mcp --model "$PI_MODELO" --tools read,grep,find,ls "Revisa package.json e indica si declara un script de pruebas y qué ejecuta, sin modificar archivos." > revision.txt
+    - cat revision.txt
+  artifacts:
+    paths:
+      - revision.txt
+    expire_in: 1 week
