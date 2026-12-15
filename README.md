@@ -148,9 +148,9 @@ Las lecciones marcadas "en preparación" se publican en los próximos días: tr�
 
 - [7.1 Tareas largas: memoria entre sesiones](07-tareas-largas-y-en-paralelo/01-tareas-largas/): plan, registro de progreso y script de arranque para que una sesión nueva retome el trabajo.
 - [7.2 Git worktrees: una copia por tarea](07-tareas-largas-y-en-paralelo/02-git-worktrees/): scripts para crear y retirar un worktree por tarea sin perder trabajo sin guardar.
-- 7.3 Tareas en segundo plano y en la nube: en preparación.
-- 7.4 Repartir una tarea entre varios agentes: en preparación.
-- 7.5 Dos tareas en paralelo de principio a fin: en preparación.
+- [7.3 Tareas en segundo plano y en la nube](07-tareas-largas-y-en-paralelo/03-segundo-plano-y-nube/): la petición de solo lectura lista para delegar y las órdenes para lanzarla y consultarla en cada arnés.
+- [7.4 Repartir una tarea entre varios agentes](07-tareas-largas-y-en-paralelo/04-repartir-una-tarea/): el contrato de importar y exportar, los dos módulos con sus pruebas y la integración en el CLI.
+- [7.5 Dos tareas en paralelo de principio a fin](07-tareas-largas-y-en-paralelo/05-dos-tareas-en-paralelo/): ordenar y contar desarrollados en dos worktrees e integrados, con el script que lanza los dos agentes.
 
 **8. Revisión de código con agentes** (en preparación)
 
