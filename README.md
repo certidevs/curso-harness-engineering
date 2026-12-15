@@ -152,12 +152,12 @@ Las lecciones marcadas "en preparación" se publican en los próximos días: tr�
 - [7.4 Repartir una tarea entre varios agentes](07-tareas-largas-y-en-paralelo/04-repartir-una-tarea/): el contrato de importar y exportar, los dos módulos con sus pruebas y la integración en el CLI.
 - [7.5 Dos tareas en paralelo de principio a fin](07-tareas-largas-y-en-paralelo/05-dos-tareas-en-paralelo/): ordenar y contar desarrollados en dos worktrees e integrados, con el script que lanza los dos agentes.
 
-**8. Revisión de código con agentes** (en preparación)
+**[8. Revisión de código con agentes](08-revision-de-codigo-con-agentes/)**
 
-- 8.1 Qué revisa el agente y qué revisa una persona: en preparación.
-- 8.2 Revisión automática en cada pull request: en preparación.
-- 8.3 Un ciclo de revisión entre agentes: en preparación.
-- 8.4 Las reglas de revisión de tu repositorio: en preparación.
+- [8.1 Qué revisa el agente y qué revisa una persona](08-revision-de-codigo-con-agentes/01-que-revisa-el-agente-y-que-una-persona/): el reparto de la revisión en una hoja y un script de primer pase en solo lectura.
+- [8.2 Revisión automática en cada pull request](08-revision-de-codigo-con-agentes/02-revision-automatica-en-pull-requests/): workflow que revisa cada pull request con Codex en solo lectura y publica el informe en otro paso.
+- [8.3 Un ciclo de revisión entre agentes](08-revision-de-codigo-con-agentes/03-un-ciclo-de-revision-entre-agentes/): subagente revisor con su lista, un script que revisa la rama contra main y la corrección que pidió la revisión, con sus pruebas.
+- [8.4 Las reglas de revisión de tu repositorio](08-revision-de-codigo-con-agentes/04-reglas-de-revision/): la lista de revisión de tareas con severidades, el mapa que la cita y un cambio de ejemplo para ponerla a prueba.
 
 **9. Integración continua y automatizaciones** (en preparación)
 

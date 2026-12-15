@@ -1,0 +1,77 @@
+# Revisión automática de cada pull request, en tres trabajos separados:
+#   1. senales: las pruebas del repositorio. Si fallan, no se gasta una revisión de agente.
+#   2. revisar: Codex lee el diff y docs/revision.md con el sandbox de solo lectura. Solo puede leer.
+#   3. comentar: publica el informe como comentario. Es el único trabajo con permiso de escritura,
+#      y no ejecuta ningún agente.
+# Necesita el secreto OPENAI_API_KEY en Settings > Secrets and variables > Actions.
+name: Revisión del agente
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: revision-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  senales:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm test
+
+  revisar:
+    needs: senales
+    # Sin borradores ni pull requests desde forks: estos no reciben el secreto.
+    if: ${{ !github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    outputs:
+      informe: ${{ steps.codex.outputs.final-message }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Preparar el diff
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          mkdir -p .revision
+          git diff "origin/$BASE...HEAD" > .revision/diff.txt
+          wc -l .revision/diff.txt
+      - name: Revisión de Codex
+        id: codex
+        uses: openai/codex-action@v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          sandbox: read-only
+          prompt: |
+            Revisa el diff de .revision/diff.txt usando la lista de docs/revision.md.
+            Para cada hallazgo indica fichero, línea, regla que se rompe y severidad
+            (bloqueante o sugerencia). Si no hay hallazgos, dilo.
+            No modifiques ningún fichero ni apruebes nada.
+
+  comentar:
+    needs: revisar
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Publicar el informe
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          INFORME: ${{ needs.revisar.outputs.informe }}
+        run: |
+          printf '## Revisión del agente\n\n%s\n\nEste comentario lo genera un agente: no aprueba el cambio.\n' "$INFORME" > comentario.md
+          gh pr comment "$PR" --body-file comentario.md

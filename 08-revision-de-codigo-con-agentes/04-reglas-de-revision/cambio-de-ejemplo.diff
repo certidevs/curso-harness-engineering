@@ -1,0 +1,12 @@
+diff --git a/src/filtrar.js b/src/filtrar.js
+index 8002f37..e7681a9 100644
+--- a/src/filtrar.js
++++ b/src/filtrar.js
+@@ -1,6 +1,6 @@
+ import { listar } from "./tareas.js";
+ 
+-const ESTADOS = ["pendiente", "hecha"];
++const ESTADOS = ["pendiente"];
+ 
+ export function filtrar(estado) {
+   if (!estado) throw new Error("faltan --estado");
