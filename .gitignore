@@ -1,0 +1,7 @@
+node_modules/
+tareas.json
+.env
+.revision/
+traza*.jsonl
+*.log
+.DS_Store

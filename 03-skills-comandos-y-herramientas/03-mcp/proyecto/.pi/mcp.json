@@ -1,0 +1,6 @@
+{
+  "$schema": "https://pi.dev/schemas/mcp.schema.json",
+  "mcpServers": {
+    "context7": { "url": "https://mcp.context7.com/mcp" }
+  }
+}

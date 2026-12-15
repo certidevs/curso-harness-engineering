@@ -1,0 +1,48 @@
+> tareas@1.0.0 test
+> node --test --test-concurrency=1 --test-reporter=tap "test/*.test.js"
+TAP version 13
+# Subtest: anadir crea una tarea pendiente
+ok 1 - anadir crea una tarea pendiente
+  ---
+  duration_ms: 1.620583
+  type: 'test'
+  ...
+# Subtest: listar muestra todas las tareas
+ok 2 - listar muestra todas las tareas
+  ---
+  duration_ms: 1.545375
+  type: 'test'
+  ...
+# Subtest: hecho marca la tarea como completada
+ok 3 - hecho marca la tarea como completada
+  ---
+  duration_ms: 1.829459
+  type: 'test'
+  ...
+# Subtest: hecho con id inexistente lanza error
+ok 4 - hecho con id inexistente lanza error
+  ---
+  duration_ms: 1.139125
+  type: 'test'
+  ...
+# Subtest: anadir con titulo vacío lanza error
+ok 5 - anadir con titulo vacío lanza error
+  ---
+  duration_ms: 0.181
+  type: 'test'
+  ...
+# Subtest: listar con el almacén vacío devuelve lista vacía
+ok 6 - listar con el almacén vacío devuelve lista vacía
+  ---
+  duration_ms: 0.613667
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 105.534833

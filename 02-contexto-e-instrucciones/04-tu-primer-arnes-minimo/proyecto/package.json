@@ -1,0 +1,9 @@
+{
+  "name": "tareas",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test --test-concurrency=1 --test-reporter=tap \"test/*.test.js\""
+  }
+}

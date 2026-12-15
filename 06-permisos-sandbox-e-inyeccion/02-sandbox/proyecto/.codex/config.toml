@@ -1,0 +1,4 @@
+# Codex: las órdenes que lance el agente solo pueden escribir dentro del proyecto.
+# La aprobación se pide cuando una orden necesita salir de ese límite.
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"

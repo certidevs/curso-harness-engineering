@@ -1,0 +1,3 @@
+#!/bin/sh
+# Antes de cada commit: lint, formato y pruebas. Si algo falla, el commit no se crea.
+npm run check

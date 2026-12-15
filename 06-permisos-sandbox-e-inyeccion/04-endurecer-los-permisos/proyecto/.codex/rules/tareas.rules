@@ -1,0 +1,18 @@
+# Reglas de órdenes de Codex para tareas. Se cargan cuando el proyecto es de confianza.
+# Pruébalas sin abrir una sesión:
+#   codex execpolicy check --rules .codex/rules/tareas.rules git push origin main
+
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "forbidden",
+    justification = "Esta copia no publica cambios. Revisa el diff y publica tú desde tu terminal.",
+    match = ["git push", "git push origin main"],
+    not_match = ["git status"],
+)
+
+prefix_rule(
+    pattern = ["git", "commit"],
+    decision = "prompt",
+    justification = "Cada commit lo revisa una persona.",
+    match = ["git commit -m prueba"],
+)
