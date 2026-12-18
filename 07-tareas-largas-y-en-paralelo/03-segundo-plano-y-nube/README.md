@@ -36,7 +36,7 @@ Este script es segundo plano local: depende de tu equipo. Si lo apagas o se susp
 
 | Arnés | Segundo plano | Nube o servidor |
 |---|---|---|
-| Claude Code | `claude --bg "petición"` devuelve un identificador; `claude agents` lista las sesiones. La ayuda lo limita a usuarios con clave de API. | `claude --cloud "petición"` crea una sesión en la nube. |
+| Claude Code | `claude --bg "petición"` devuelve un identificador; `claude agents` lista las sesiones y `claude logs <id>` muestra el resultado. | `claude --cloud "petición"` crea una sesión en la nube. |
 | Codex | La aplicación continúa un chat en segundo plano en un worktree. | Codex Cloud ejecuta tareas en un entorno remoto con tus repositorios; desde la CLI, `codex --cloud`. |
 | OpenCode | `opencode serve` arranca un servidor; `opencode session list` enumera sesiones. | El servidor corre donde lo arranques: no es una nube del proveedor. |
 | Pi | Sesiones guardadas que se reanudan con `pi -c` (la última) o `pi -r` (eliges una). | Lo que prepares tú: una máquina o un contenedor remotos con Pi instalado. |
