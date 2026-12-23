@@ -1,6 +1,6 @@
 # tareas
 
-CLI de tareas de práctica del curso de harness engineering. Comandos: `anadir`, `listar`, `hecho`.
+CLI de tareas de práctica del curso de harness engineering. Comandos: `anadir`, `listar`, `hecho`, `filtrar`.
 
 ## Cómo se ejecuta
 
@@ -9,11 +9,12 @@ npm test
 node src/cli.js anadir "comprar pan"
 node src/cli.js listar
 node src/cli.js hecho 1
+node src/cli.js filtrar --estado hecha
 ```
 
-## Qué le falta
+## Estado de esta copia
 
-El repositorio funciona, pero no tiene arnés: la funcionalidad `filtrar` de `docs/especificacion-filtrar.md` está especificada y sin implementar, la suite no la cubre, no hay guardarraíles locales, ni configuración de permisos para agentes, ni mapa del repositorio, ni integración continua. Ese trabajo es del proyecto.
+Es la plantilla con `filtrar` ya implementado según `docs/especificacion-filtrar.md`. Lo que se añade encima (guardarraíles, permisos, instrucciones o integración continua) depende de la lección: el `README.md` de su carpeta lo explica.
 
 ## scripts/
 

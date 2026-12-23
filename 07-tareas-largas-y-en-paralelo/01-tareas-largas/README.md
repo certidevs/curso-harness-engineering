@@ -25,7 +25,7 @@ sh scripts/iniciar.sh
 Primera sesión:
 
 ```text
-Lee docs/plan.md, docs/progreso.md y docs/especificacion-filtrar.md. Propón el plan y prepara una prueba del primer comportamiento. No marques la casilla completa sin probar el comando de principio a fin. Anota el resultado real y lo que queda.
+Lee docs/plan.md, docs/progreso.md, scripts/iniciar.sh y docs/especificacion-filtrar.md. Añade solo una prueba del comando filtrar para las tareas pendientes, sin implementar todavía el comando. Ejecuta npm test y anota en docs/progreso.md el resultado real y lo que queda. No marques ninguna casilla.
 ```
 
 Revisa lo que ha hecho, compara su `docs/progreso.md` con `progreso-tras-la-primera-sesion.md` y confirma el avance:

@@ -39,8 +39,6 @@ sh scripts/verify.sh
 
 La última orden debe terminar con `VERIFY_OK`. Haz también la prueba que no hace el verificador: rompe una prueba, intenta un commit y comprueba que el hook lo bloquea.
 
-Si eliges OpenCode como arnés, ten en cuenta que su versión 2 configura los permisos con la clave `permissions` (una lista), mientras que `scripts/verify.sh` busca la clave `permission`. Si el verificador no reconoce tus límites de OpenCode, añade también los de otro arnés (por ejemplo, `.claude/settings.json` con `deny`) y explícalo en `AGENTS.md`.
-
 ## Entrega
 
 Sigue las instrucciones de entrega del proyecto en la plataforma. No incluyas `node_modules/`, `tareas.json` ni ningún `.env`: la plantilla ya los ignora en `.gitignore`.
